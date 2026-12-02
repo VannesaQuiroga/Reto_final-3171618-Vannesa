@@ -13,21 +13,72 @@ Reto **individual** y **formativo** de cierre de trimestre. Repasa las semanas 1
 entorno Docker que se genera a partir de tu dominio: el que te asignó el instructor y que ya
 conoces de trimestres anteriores.
 
-## Dominio asignado: Empresa de seguridad privada
+## Solución del dominio: Empresa de seguridad privada
 
-Este entorno corresponde al dominio **Empresa de seguridad privada** y utiliza el identificador
-`empresa-de-seguridad`. La aplicación de práctica se presenta como un panel interno para administrar
-servicios ficticios de vigilancia, control de acceso, rondas perimetrales y monitoreo remoto.
+### Contexto y propósito
 
-El panel permite registrar y consultar servicios con código, tipo, nivel de riesgo, fecha de inicio
-y estado. Los registros de demostración son sintéticos y no representan personas, clientes ni
-empresas reales. La aplicación está disponible a través del proxy en la dirección indicada en
-`partida/ficha.md` (`http://empresa-de-seguridad.localhost:8517` en este entorno).
+El dominio asignado para este reto es **Empresa de seguridad privada** y su identificador es
+`empresa-de-seguridad`. Para contextualizar las prácticas de implantación, se preparó un panel web
+de operación que permite organizar servicios ficticios de vigilancia y consultar su estado y nivel
+de riesgo. Los sitios y registros incluidos son escenarios de demostración, no clientes reales.
 
-La personalización del panel vive dentro de `partida/` (archivos de `app/` y `static/`); las
-misiones y verificaciones de este reto siguen siendo las instrucciones originales del bootcamp.
-Para preparar las variables locales, copia `partida/.env.example` como `partida/.env` y cambia
-los valores de ejemplo antes de iniciar los servicios.
+### Alcance funcional
+
+Desde el panel se puede:
+
+- Registrar un servicio indicando código, tipo, nivel de riesgo, fecha de inicio y estado.
+- Consultar los servicios guardados y actualizar la lista desde la interfaz.
+- Buscar por código o descripción y filtrar por estado.
+- Revisar un resumen con el total de servicios, los activos, los programados y los clasificados
+  con riesgo alto.
+
+Los tipos disponibles son vigilancia presencial, control de acceso, ronda perimetral y monitoreo
+remoto. Los estados admitidos son activo, programado, suspendido y finalizado; el nivel de riesgo
+puede ser bajo, medio o alto.
+
+### Información y tratamiento de datos
+
+La tabla `servicios_vigilancia` conserva únicamente estos campos operativos:
+
+| Campo | Uso en el panel |
+|---|---|
+| Código del servicio | Identificador ficticio y único del registro |
+| Tipo de servicio | Modalidad de cobertura o vigilancia |
+| Nivel de riesgo | Clasificación operativa: bajo, medio o alto |
+| Fecha de inicio | Fecha prevista o efectiva de inicio |
+| Estado | Situación del servicio en el ciclo operativo |
+
+Los ejemplos usan códigos como `SEG-FIC-001` y nombres de sitios inventados. Los datos de muestra
+no incluyen nombres, documentos, teléfonos ni ubicaciones personales, y no representan guardias,
+clientes o empresas reales. Esta solución es una práctica académica de implantación; no es un
+sistema certificado para coordinar emergencias, despachar personal ni proteger instalaciones reales.
+
+### Arquitectura de la práctica
+
+La interfaz está construida con HTML, CSS y JavaScript; la API usa FastAPI y valida los datos antes
+de guardarlos en PostgreSQL. Docker Compose organiza la aplicación, la base de datos PostgreSQL, el
+proxy Caddy y el registro local de imágenes. Caddy actúa como proxy inverso local. La API incluye
+consulta y registro de servicios, además de los recursos de salud y versión usados durante el
+despliegue:
+
+- `GET /api/servicios-vigilancia` y `POST /api/servicios-vigilancia`
+- `GET /api/health` y `GET /api/version`
+
+El panel se abre en [http://empresa-de-seguridad.localhost:8517](http://empresa-de-seguridad.localhost:8517)
+en este entorno. Los valores propios de cada ejecución (base de datos, usuario y puertos) están en
+`partida/ficha.md`.
+
+### Archivos de la solución
+
+- `partida/static/`: interfaz, estilos y comportamiento del panel.
+- `partida/app/main.py`: API, validaciones y acceso a datos.
+- `partida/migraciones/002_servicios_vigilancia.sql`: creación y carga inicial ficticia de la tabla.
+- `partida/compose.yaml` y `partida/Dockerfile`: definición de servicios y construcción de la imagen.
+- `partida/.env.example`: nombres de variables con valores de ejemplo; no contiene las claves locales.
+
+Las misiones y sus verificaciones se mantienen según las instrucciones originales del bootcamp. Para
+preparar una ejecución local, copia `partida/.env.example` como `partida/.env` y reemplaza los
+valores de ejemplo por valores locales antes de iniciar los servicios.
 
 ## 🎮 Cómo se juega
 
