@@ -13,6 +13,22 @@ Reto **individual** y **formativo** de cierre de trimestre. Repasa las semanas 1
 entorno Docker que se genera a partir de tu dominio: el que te asignó el instructor y que ya
 conoces de trimestres anteriores.
 
+## Dominio asignado: Empresa de seguridad privada
+
+Este entorno corresponde al dominio **Empresa de seguridad privada** y utiliza el identificador
+`empresa-de-seguridad`. La aplicación de práctica se presenta como un panel interno para administrar
+servicios ficticios de vigilancia, control de acceso, rondas perimetrales y monitoreo remoto.
+
+El panel permite registrar y consultar servicios con código, tipo, nivel de riesgo, fecha de inicio
+y estado. Los registros de demostración son sintéticos y no representan personas, clientes ni
+empresas reales. La aplicación está disponible a través del proxy en la dirección indicada en
+`partida/ficha.md` (`http://empresa-de-seguridad.localhost:8517` en este entorno).
+
+La personalización del panel vive dentro de `partida/` (archivos de `app/` y `static/`); las
+misiones y verificaciones de este reto siguen siendo las instrucciones originales del bootcamp.
+Para preparar las variables locales, copia `partida/.env.example` como `partida/.env` y cambia
+los valores de ejemplo antes de iniciar los servicios.
+
 ## 🎮 Cómo se juega
 
 - `./reto iniciar "<tu dominio>"` crea tu entorno en `partida/`. Con tu dominio se eligen los

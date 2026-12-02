@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10243a" />
+    <meta name="description" content="Panel ficticio de operación de servicios de vigilancia." />
+    <title>Operación de seguridad</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Panel de operación de seguridad">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M20 3.8 34 9v9.8c0 8.3-5.8 14.3-14 17.4C11.8 33.1 6 27.1 6 18.8V9l14-5.2Z" stroke="currentColor" stroke-width="2.2"/><path d="m13.4 20.3 4.3 4.2 9.2-9.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-copy"><strong>SEGURIDAD</strong><small>EMPRESA DE SERVICIOS</small></span>
+      </a>
+      <div class="topbar-meta"><span class="online-dot"></span><span>Operación activa</span><span class="version">v<span id="version">…</span></span></div>
+    </header>
+
+    <main class="shell">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">CENTRO DE OPERACIONES <span>·</span> CONTROL DE SERVICIOS</p>
+          <h1>Servicios de vigilancia</h1>
+          <p class="intro">Administra puestos, rondas y controles de acceso de la operación.</p>
+        </div>
+        <div class="heading-date"><span class="date-icon" aria-hidden="true">◷</span><span id="today">Panel de control</span></div>
+      </section>
+
+      <section class="metrics" aria-label="Resumen de servicios">
+        <article class="metric-card"><span class="metric-label">Servicios registrados</span><strong id="total-count">—</strong><span class="metric-note">en la operación</span></article>
+        <article class="metric-card metric-active"><span class="metric-label">Activos</span><strong id="active-count">—</strong><span class="metric-note">en cobertura</span></article>
+        <article class="metric-card metric-scheduled"><span class="metric-label">Programados</span><strong id="scheduled-count">—</strong><span class="metric-note">próximos a iniciar</span></article>
+        <article class="metric-card metric-risk"><span class="metric-label">Riesgo alto</span><strong id="high-risk-count">—</strong><span class="metric-note">requieren seguimiento</span></article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel form-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">NUEVO REGISTRO</p><h2>Agregar servicio</h2></div>
+            <span class="panel-icon" aria-hidden="true">＋</span>
+          </div>
+          <form id="service-form">
+            <label for="code">Código del servicio</label>
+            <input id="code" name="codigo_servicio" maxlength="20" required />
+
+            <label for="service-type">Tipo de servicio</label>
+            <select id="service-type" name="tipo_servicio" required>
+              <option value="Vigilancia presencial">Vigilancia presencial</option>
+              <option value="Control de acceso">Control de acceso</option>
+              <option value="Ronda perimetral">Ronda perimetral</option>
+              <option value="Monitoreo remoto">Monitoreo remoto</option>
+            </select>
+
+            <div class="form-row">
+              <div><label for="risk">Nivel de riesgo</label><select id="risk" name="nivel_riesgo"><option value="bajo">Bajo</option><option value="medio" selected>Medio</option><option value="alto">Alto</option></select></div>
+              <div><label for="start-date">Fecha de inicio</label><input id="start-date" name="fecha_inicio" type="date" required /></div>
+            </div>
+
+            <label for="status">Estado</label>
+            <select id="status" name="estado"><option value="activo">Activo</option><option value="programado">Programado</option><option value="suspendido">Suspendido</option><option value="finalizado">Finalizado</option></select>
+
+            <button class="primary-button" type="submit"><span aria-hidden="true">＋</span> Registrar servicio</button>
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+          <div class="privacy-note"><span aria-hidden="true">ⓘ</span><span>Entorno de práctica con registros completamente ficticios.</span></div>
+        </section>
+
+        <section class="panel list-panel">
+          <div class="panel-heading list-heading">
+            <div><p class="eyebrow">VISTA GENERAL</p><h2>Plan de cobertura</h2></div>
+            <button id="refresh" class="icon-button" type="button" aria-label="Actualizar servicios" title="Actualizar">↻</button>
+          </div>
+          <div class="toolbar">
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar por código o servicio" aria-label="Buscar servicios" /></label>
+            <select id="status-filter" aria-label="Filtrar por estado"><option value="todos">Todos los estados</option><option value="activo">Activos</option><option value="programado">Programados</option><option value="suspendido">Suspendidos</option><option value="finalizado">Finalizados</option></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Código / Servicio</th><th>Riesgo</th><th>Inicio</th><th>Estado</th></tr></thead>
+              <tbody id="service-rows"><tr><td class="empty" colspan="4">Cargando servicios…</td></tr></tbody>
+            </table>
+          </div>
+          <p id="list-message" class="list-message" role="status" aria-live="polite"></p>
+          <div class="list-footer"><span><span class="online-dot"></span> Datos sincronizados con la base de operación</span><span id="visible-count"></span></div>
+        </section>
+      </div>
+      <footer class="page-footer"><span>Empresa de seguridad privada</span><span>Panel interno de operaciones <span class="footer-separator">·</span> <span id="footer-version">API …</span></span></footer>
+    </main>
+  </body>
+</html>
