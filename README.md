@@ -1,12 +1,12 @@
-# 🚨 Reto final — Operación Go-Live
+# Operación Go-Live — Empresa de seguridad privada
 
-[⬅️ Volver al bootcamp](../../README.md)
+[Volver al bootcamp](../../README.md)
 
 > Mañana sale a producción el sistema de **tu dominio**. El equipo anterior dejó el servidor a
 > medio configurar y con varias trampas escondidas. Tienes **5 horas** para dejarlo en
 > producción, protegido y documentado... y para sobrevivir al jefe final.
 
-🎬 **Presentación para el arranque:** abre [`presentacion.html`](presentacion.html) en el navegador
+**Presentación para el arranque:** abre [`presentacion.html`](presentacion.html) en el navegador
 (flechas para avanzar, `F` pantalla completa).
 
 Reto **individual** y **formativo** de cierre de trimestre. Repasa las semanas 1 a 8 sobre un
@@ -80,7 +80,7 @@ Las misiones y sus verificaciones se mantienen según las instrucciones original
 preparar una ejecución local, copia `partida/.env.example` como `partida/.env` y reemplaza los
 valores de ejemplo por valores locales antes de iniciar los servicios.
 
-## 🎮 Cómo se juega
+## Cómo se juega
 
 - `./reto iniciar "<tu dominio>"` crea tu entorno en `partida/`. Con tu dominio se eligen los
   nombres, puertos y **qué trampas te tocan**: tu entorno no es igual al de nadie.
@@ -92,7 +92,7 @@ valores de ejemplo por valores locales antes de iniciar los servicios.
 - Cada misión exige unas líneas tuyas en `partida/bitacora.md` con datos de tu dominio.
 - El marcador web se actualiza solo: `http://marcador.localhost:<puerto>` (puerto en tu ficha).
 
-## ✅ Requisitos
+## Requisitos
 
 - Docker con Compose v2, unos 4 GB de RAM libres y `curl`.
 - Las imágenes del bootcamp precargadas (`bash scripts/precargar-imagenes.sh` desde la raíz del repo).
@@ -108,7 +108,7 @@ docker load -i reto-final.tar   # una vez por equipo; luego ./reto iniciar no de
 
 Solo el bonus de la misión 8 (auditoría de dependencias) necesita Internet.
 
-## 🚀 Empezar
+## Empezar
 
 ```bash
 cd bootcamp/reto-final
@@ -120,7 +120,7 @@ cat partida/ficha.md            # tus datos: base, usuario, puertos, valores de 
 Todos los comandos de Docker de las misiones se ejecutan **dentro de `partida/`**; los de
 `reto`, desde `bootcamp/reto-final/` (o `../reto` desde `partida/`).
 
-## 🗺️ Misiones
+## Misiones
 
 | # | Misión | Semana | XP |
 |:---:|---|:---:|:---:|
@@ -132,11 +132,11 @@ Todos los comandos de Docker de las misiones se ejecutan **dentro de `partida/`*
 | 6 | [Seguridad y respaldo](misiones/06-seguridad-y-respaldo.md) | 6 | 100 |
 | 7 | [Despliegue con rollback](misiones/07-despliegue-con-rollback.md) | 7 | 100 |
 | 8 | [Mantenimiento](misiones/08-mantenimiento.md) | 8 | 100 |
-| 👾 | [Jefe final](misiones/09-jefe-final.md) | 1-8 | 200 |
+| Final | [Jefe final](misiones/09-jefe-final.md) | 1-8 | 200 |
 
 La misión 4 va después de la 3 porque el proxy necesita la app arriba.
 
-## 🏅 Niveles e insignias
+## Niveles e insignias
 
 | XP | Nivel |
 |---:|---|
@@ -146,11 +146,11 @@ La misión 4 va después de la 3 porque el proxy necesita la app arriba.
 | 800 | SRE |
 | 1000 | Guardián del Go-Live |
 
-Cada misión da su insignia. Extras: 🎯 Francotirador (3 misiones sin pistas), ⚡ Relámpago
-(jefe en menos de 10 min, +50 XP), 🔎 Auditor (bonus de la misión 8, +50 XP) y 📓 Cronista
+Cada misión da su insignia. Extras: Francotirador (3 misiones sin pistas), Relámpago
+(jefe en menos de 10 min, +50 XP), Auditor (bonus de la misión 8, +50 XP) y Cronista
 (bitácora completa).
 
-## ⏱️ Agenda sugerida (5 h)
+## Agenda sugerida (5 h)
 
 | Tiempo | Bloque |
 |---|---|
@@ -163,7 +163,7 @@ Cada misión da su insignia. Extras: 🎯 Francotirador (3 misiones sin pistas),
 | 4:30 - 4:50 | Jefe final |
 | 4:50 - 5:00 | `./reto informe` y entrega |
 
-## 📄 Entrega
+## Entrega
 
 ```bash
 ./reto informe      # genera informe-<slug>.md
@@ -174,7 +174,7 @@ base y tu bitácora, y termina con un **sello**: si el informe se edita a mano, 
 coincidir (`./reto sello informe-<slug>.md`). La evaluación es formativa:
 [rúbrica](rubrica-evaluacion.md).
 
-## 🧹 Al terminar
+## Al terminar
 
 ```bash
 ./reto borrar       # borra contenedores, volúmenes y partida/ (pide confirmación)
@@ -190,8 +190,8 @@ coincidir (`./reto sello informe-<slug>.md`). La evaluación es formativa:
 
 ---
 
-## 🔗 Navegación
+## Navegación
 
 | ← Anterior | → Siguiente |
 |-----------|-------------|
-| [← Semana 08 — Mantenimiento, Soporte y Capacitación](../week-08-mantenimiento_soporte_y_capacitacion/README.md) | [Semana 09 — Aceptación y Entrega Formal →](../week-09-aceptacion_y_entrega_formal/README.md) |
+| [Semana 08 — Mantenimiento, Soporte y Capacitación](../week-08-mantenimiento_soporte_y_capacitacion/README.md) | [Semana 09 — Aceptación y Entrega Formal](../week-09-aceptacion_y_entrega_formal/README.md) |
